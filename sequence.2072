@@ -1,0 +1,45 @@
+start:
+    addi r0, 0
+    addi r1, 1
+    movi r6, 100
+    movi r2, 0
+    movi r3, 0
+    movi r4, 1
+    movi r7, 2
+
+loop:
+    mul  r2, r6
+    addi r2, 67
+    disp r2
+
+    mul  r3, r6
+    addi r3, 69
+    disp r3
+
+    movi r5, 0
+    add  r5, r2
+    add  r5, r3
+    disp r5
+
+    ssi  r4, 1
+    disp r4
+
+    movi r5, 0
+    sub  r5, r4
+    disp r5
+
+    sub  r7, r1
+    bez  r7, pow2
+    bez  r0, loop
+
+pow2:
+    movi r7, 13
+loop2:
+    ssi  r4, 1
+    disp r4
+    sub  r7, r1
+    bez  r7, end
+    bez  r0, loop2
+
+end:
+    bez  r0, end

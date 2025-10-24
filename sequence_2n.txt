@@ -1,0 +1,21 @@
+start:
+    movi r0, 1        // Start with 1 (positive)
+    movi r1, -2       // Multiplier (alternates sign)
+    movi r2, 14       // Number of terms to grow
+    movi r3, 0
+    movi r4, 1
+    movi r5, 14
+grow_loop:
+    disp r0           // Display current term
+    bez r2, shrink_loop  // When done growing, start shrinking
+    mul r0, r1        // Multiply by -2 (flips sign and doubles)
+    sub r2, r4    // Decrement counter
+    bez r3, grow_loop
+shrink_loop:
+    disp r0           // Display current term
+    bez r5, end       // Exit when back to 1
+    ssi r0, -1         // Shift right by 1 (divide by 2, preserves sign)
+    sub r5, r4   // Decrement counter
+    bez r3, shrink_loop
+end:
+    bez r3, end       // Halt
